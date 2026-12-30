@@ -393,7 +393,7 @@ const MAPS={
  ponds:[],portals:[{x:90,y:1200,to:4,back:1},{x:3270,y:1200,to:6}],
  mix:[['grave',38],['pillar',26],['candle',18],['rock',8],['bones',10]],edge:['pillar','grave'],dens:.06,arenaT:'pillar',road:'candle',fence:1},
 6:{n:'死靈騎士團禁地',adv:1,tip:'羊角魔王卡 ★2～★3',lv:[100,115],w:3360,h:2400,seed:666,mon:['gsword'],boss:'bknight',sky:['#2a0712','#8a1a2a'],
- th:{k:'blood',n:26,path:[92,58,62],plaza:[88,66,74],arena:[104,30,42],rune:'#ff4a5a',star:[7,3],sand:[52,20,28],water:[[176,28,44],[104,10,26]],tint:'rgba(60,0,12,.3)',fog:'#8a1f34'},
+ th:{k:'blood',n:26,path:[92,58,62],plaza:[88,66,74],arena:[82,66,88],rune:'#c9a878',star:[7,3],sand:[52,20,28],water:[[176,28,44],[104,10,26]],tint:'rgba(60,0,12,.3)',fog:'#8a1f34'},
  zones:[{n:'殘存騎士營地',x:360,y:1880,r:200,c:[84,58,62],town:1},{x:1150,y:1640,r:480,c:[78,42,48],m:'gsword',q:12},{x:1850,y:900,r:480,c:[70,36,46],m:'gsword',q:12},{x:2560,y:1700,r:470,c:[82,38,44],m:'gsword',q:12},{x:820,y:660,r:340,c:[92,32,42],m:'bknight',boss:1}],
  paths:[[90,1880,360,1880],[360,1880,1150,1640],[1150,1640,1850,900],[1850,900,2560,1700],[2560,1700,3270,1200],[1150,1640,820,660]],
  ponds:[{x:1800,y:1880,rx:230,ry:150},{x:2700,y:700,rx:220,ry:150}],portals:[{x:90,y:1880,to:5,back:1},{x:3270,y:1200,to:7}],
@@ -983,7 +983,7 @@ function render(dt){const f=1-Math.pow(.0008,dt);cam.x=lerp(cam.x,P.x,f);cam.y=l
  const vis=(e,m)=>{const a=sx(e.x),b=sy(e.y);return a>-m*Z&&a<VW+m*Z&&b>-60*Z&&b<VH+(m+60)*Z};
  for(const p of PONDS)if(vis(p,p.rx+20)||1)for(let i=0;i<9;i++){const q=(T*.25+h2(i,p.x|0))%1,a=h2(i,3)*TAU,r=Math.sqrt(h2(i,7))*.8,x=sx(p.x+Math.cos(a)*p.rx*r+q*14),y=sy(p.y+Math.sin(a)*p.ry*r);if(x<-20||x>VW+20||y<-20||y>VH+20)continue;X.globalAlpha=Math.sin(q*Math.PI)*.6;X.strokeStyle=M.th.lava?'#ffe27a':'#fff';X.lineWidth=1.6*Z;X.beginPath();X.moveTo(x-9*Z,y);X.quadraticCurveTo(x,y-3*Z,x+9*Z,y);X.stroke()}X.globalAlpha=1;
  if(P.goal){const q=T*2%1;X.globalAlpha=.8*(1-q);X.strokeStyle='#fff';X.lineWidth=2;X.beginPath();X.ellipse(sx(P.goal.x),sy(P.goal.y),(6+q*12)*Z,(6+q*12)*K*Z,0,0,TAU);X.stroke();X.globalAlpha=1}
- if(M.th.k==='blood'){const r2=Math.min(VW,VH)*.34,mx=VW*.5-(cam.x-MW/2)*.12*Z,my=VH*.36-(cam.y-MH/2)*.1*Z;glow(mx,my,r2*2,'#ff2a3a',.4);X.globalAlpha=.36;el(X,mx,my,r2,r2,'#e8323e');for(const[a,b,q]of[[-.4,-.3,.2],[.35,.1,.26],[-.1,.45,.16],[.2,-.5,.13]])el(X,mx+a*r2,my+b*r2,q*r2,q*r2,'#a8141f');X.globalAlpha=1}
+ if(M.th.k==='blood'){const tall=VH>VW,r2=clamp(Math.min(VW,VH)*.075,30,58),mx=VW*(tall?.84:.74)-(cam.x-MW/2)*.012*Z,my=(tall?VH*.4:r2+46)-(cam.y-MH/2)*.008*Z;glow(mx,my,r2*3.4,'#ffb070',.5);X.globalAlpha=.8;el(X,mx,my,r2,r2,'#f0b888');for(const[a,b,q]of[[-.4,-.3,.2],[.35,.1,.24],[-.1,.45,.15],[.2,-.5,.12]])el(X,mx+a*r2,my+b*r2,q*r2,q*r2,'#d09468');X.globalAlpha=.75;for(const[a,b,w]of[[-.5,.35,1.1],[.6,.6,.9],[.45,-.15,.6]])el(X,mx+a*r2+Math.sin(T*.3+a*5)*8,my+b*r2,w*r2,r2*.13,'#5a2a38');X.globalAlpha=1}
  for(const q of M.portals)if(vis(q,160))drawPortal(q);
  const lights=[];const tg=P.target;if(tg&&!tg.dead){const r=tg.d.r*1.5*tg.s;at(tg,0,c=>{c.scale(1,.5);c.rotate(T*2);c.strokeStyle='#ff4a4a';c.lineWidth=3;c.setLineDash([r*.9,r*.67]);c.beginPath();c.arc(0,0,r,0,TAU);c.stroke()})}
  for(const f2 of fxs)if(f2.gr)at(f2,0,c=>f2.draw(c,f2.t/f2.l));
