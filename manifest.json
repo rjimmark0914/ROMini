@@ -1,0 +1,15 @@
+{
+  "name": "米德加茲懷舊錄：初心者冒險",
+  "short_name": "米德加茲",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#2a1650",
+  "theme_color": "#2a1650",
+  "lang": "zh-Hant",
+  "icons": [
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
