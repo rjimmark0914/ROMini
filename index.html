@@ -377,7 +377,7 @@ const SK3={rk:{n:'龍之氣息',ic:'dragon',sp:90,cd:9,range:330,self:1,far:560,
 /* 每招的 [段數, 基礎倍率, 每級增加]，技能書用來顯示威力 */
 const SKP={'狂擊':[1,2.8,.3],'怒爆':[1,1.9,.2],'火箭術':[5,.95,.04],'冰凍術':[1,1.7,.16],'二連矢':[2,1.5,.12],'箭雨':[6,.55,.05],'連刺攻擊':[5,1.8,.28],'怪物互擊':[2,2.2,.32],'暴風雪':[10,1,.14],'隕石術':[7,2,.3],'閃電衝擊':[3,2.4,.36],'箭雨風暴':[12,.8,.1],'龍之氣息':[10,1.8,.3],'重力原野':[18,1.2,.15],'銳利射擊':[6,2.5,.4],'奮力一擊':[1,1.8,0]};
 /* 轉生天賦：每點都是獨立乘算 */
-const TAL={pow:['神力','物攻與魔攻',.08],vit:['神體','最大 HP',.08],skl:['神技','技能與特效傷害',.08],bos:['弒神','對 MVP 與稀有王傷害',.08],wis:['悟道','獲得的經驗值',.06],luk:['天運','裝備與卡片掉落率',.05]};
+const TAL={pow:['神力','物攻與魔攻',.08],vit:['神體','最大 HP',.08],skl:['神技','技能與特效傷害',.08],bos:['弒神','對 MVP 與稀有王傷害',.08]};
 const tx=k=>1+TAL[k][2]*(S.tal[k]||0);
 /* 進階二轉 Lv.80 專屬神兵 */
 Object.assign(EQ,{
@@ -386,7 +386,7 @@ Object.assign(EQ,{
  bow8:{n:'妙爾尼爾・雷神之弓',s:'w',ty:'bow',tier:8,atk:1420,price:20000000,job:'archer',noshop:1,rar:2,myth:1,sp:'mjolnir',spd2:'普攻暴擊時召喚連鎖閃電',b:{atkP:60,critD:60,aspd:60,apsC:5}}});
 addG('ifrit','M8',2);addG('thana','M8',3);
 /* 太古變異：任何掉落裝備 3% 機率，基礎數值 1.8 倍並附帶一條被動 */
-const PRP=3,PRX=1.8,PRM={rage:{n:'太古狂怒',d:'最終傷害 +60%',b:{fin:60}},slay:{n:'太古弒王',d:'對 MVP 頭目傷害 +60%',b:{boss:60}},gale:{n:'太古疾風',d:'攻擊速度 +30%、攻速上限 +1.5',b:{aspd:30,apsC:1.5}},body:{n:'太古巨軀',d:'全素質 +60、最大 HP +4,000',b:{all:60,hp:4000}},storm:{n:'太古狂雷',d:'普攻 12% 機率召喚落雷',b:{}},undy:{n:'太古不滅',d:'受到致命傷時保留 50% HP，60 秒一次',b:{}},gold:{n:'太古財寶',d:'經驗 +15%、Zeny +50%',b:{}}};
+const PRP=3,PRX=1.8,PRM={rage:{n:'太古狂怒',d:'最終傷害 +60%',b:{fin:60}},slay:{n:'太古弒王',d:'對 MVP 頭目傷害 +60%',b:{boss:60}},gale:{n:'太古疾風',d:'攻擊速度 +30%、攻速上限 +1.5',b:{aspd:30,apsC:1.5}},body:{n:'太古巨軀',d:'全素質 +60、最大 HP +4,000',b:{all:60,hp:4000}},storm:{n:'太古狂雷',d:'普攻 12% 機率召喚落雷',b:{}},undy:{n:'太古不滅',d:'受到致命傷時保留 50% HP，60 秒一次',b:{}},gold:{n:'太古財寶',d:'打怪獲得的 Zeny +100%',b:{}}};
 const pxv=(i,v)=>i&&i.p?Math.round(v*PRX*10)/10:v;
 /* 新增地圖一的 MVP，讓十二張地圖都有頭目 */
 MON.kslime={n:'史萊姆女王',lv:15,el:'water',c:['#ff9dbd','#ffd1e0','#ffcf45'],hp:9000,atk:48,def:8,flee:8,hit:12,exp:2200,job:1700,z:1800,spd:70,r:34,reach:58,aps:.8,card:30,aggro:240,h:104,boss:1,eq:[['W2',18],['leaf',30],['bunny',20]],sk:['quake','ring'],yell:'噗嚕噗嚕！臣服於本女王！',col:'#ff9dbd',minion:'slime'};
@@ -445,7 +445,7 @@ try{const raw=localStorage.getItem(KEY),j=JSON.parse(raw||'null');if(j&&!(j.ver>
   /* 第三版的星等是整種卡片共用；改成只有一張保有星等（優先給身上裝備中的），其餘回到 ★1，張數不變 */
   if(!(j.ver>=4)){const eqs=[S.eq.w,S.eq.a,S.eq.h],its=[...S.items].sort((a,b)=>eqs.includes(b.u)-eqs.includes(a.u));for(const k in S.star){const n=clamp(S.star[k]|0,1,5);if(n<2)continue;const it=its.find(i=>i.c.includes(k));if(it)it.c[it.c.indexOf(k)]=mkC(k,n);else if(S.cards[k]>0){bagAdd(k,-1);bagAdd(mkC(k,n),1)}}S.star={}}
  S.items.forEach(i=>{if(i.e)i.e=Array.isArray(i.e)?[0,1,2].map(q=>{const e=i.e[q];return e&&CL[e.k]&&e.v>0&&ENQ[e.q]?e:null}):null});stripCards();
-  for(const q of['tal','skl','cdx','race'])if(!S[q]||typeof S[q]!=='object'||Array.isArray(S[q]))S[q]={};for(const k in S.tal)if(!TAL[k]||!(S.tal[k]>0))delete S.tal[k];for(const k in S.cdx)if(!CARDS[k])delete S.cdx[k];S.items.forEach(i=>{if(i.p&&!PRM[i.p])delete i.p});if(!S.pre||!S.pre.eq||!S.pre.cards)S.pre=null;if(!(S.race.best>0)||!Array.isArray(S.race.sp))S.race={far:+S.race.far||0};
+  for(const q of['tal','skl','cdx','race'])if(!S[q]||typeof S[q]!=='object'||Array.isArray(S[q]))S[q]={};for(const k in S.tal)if(!TAL[k]||!(S.tal[k]>0)){/* 已移除的天賦（悟道、天運）全額退點 */if(!TAL[k]&&S.tal[k]>0)S.tp+=S.tal[k];delete S.tal[k]}for(const k in S.cdx)if(!CARDS[k])delete S.cdx[k];S.items.forEach(i=>{if(i.p&&!PRM[i.p])delete i.p});if(!S.pre||!S.pre.eq||!S.pre.cards)S.pre=null;if(!(S.race.best>0)||!Array.isArray(S.race.sp))S.race={far:+S.race.far||0};
   /* 第七版：技能改成自己升級，先換算成原本已有的等級；圖鑑加成保留已達成的階段 */
   if(!(j.ver>=7)){const J2=JOBS[S.job],f1=J2.from||S.job;if(f1!=='novice'){for(const s of SKILLS[f1])if(s)S.skl[s.n]=J2.from?10:clamp(1+Math.floor(S.jlv/4),1,10);if(J2.from)for(const s of SK2[S.job])S.skl[s.n]=clamp(1+Math.floor((S.jlv-40)/5),1,10)}const o=Object.keys(EQ).filter(k=>!EQ[k].myth),r=o.filter(k=>S.dex[k]).length/o.length;S.dxm=DEXB.reduce((v,[q,b])=>r>=q?b:v,0);S.hot=null}
   S.ver=7;hasSave=true}}catch(e){}
@@ -472,7 +472,7 @@ function calc(){
  const atk=tx('pow')*(pxv(w,W.atk)+(w?itemAtk(w):0)+st.str*(bow?1.5:2)+(bow?st.dex*.8:0)+Math.floor(st.str/10)**2+S.base)*(1+b.atkP/100)*(J.atkM||1);
  const matk=tx('pow')*((W.matk?pxv(w,W.matk):4)+(w&&W.matk?itemAtk(w):0)+st.int*2.2+Math.floor(st.int/9)**2+S.base)*(1+b.atkP/100)*(J.atkM||1);
  const aps=clamp(J.aps*(1+(st.agi-1)*.048)*(1+b.aspd/100),.5,Math.min(W.sp==='mjolnir'?16:12,7+b.apsC));
- D={b,st,atk,matk,aps,aspd:Math.round(200-50/aps),pr,sp:W.sp||'',skm:tx('skl'),bsm:tx('bos'),xpm:tx('wis')*(1+.15*(pr.gold||0)),zym:1+.5*(pr.gold||0),luk:tx('luk'),hpM:Math.floor(((80+S.base*12+st.vit*10)*J.hp+b.hp)*tx('vit')),spM:Math.floor((30+S.base*4+st.int*5)*J.sp+b.sp),
+ D={b,st,atk,matk,aps,aspd:Math.round(200-50/aps),pr,sp:W.sp||'',skm:tx('skl'),bsm:tx('bos'),/* 經驗與掉寶倍率：預留給商城道具，天賦與裝備都不影響 */xpm:1,luk:1,zym:1+(pr.gold||0),hpM:Math.floor(((80+S.base*12+st.vit*10)*J.hp+b.hp)*tx('vit')),spM:Math.floor((30+S.base*4+st.int*5)*J.sp+b.sp),
   def:(a?pxv(a,EQ[a.id].def)+itemDef(a):0)+st.vit*.7+b.def,hit:82+st.dex+S.base+b.hit,flee:st.agi*.55+S.base*.2+b.flee,crit:Math.min(100,3+st.dex*.35+b.crit),critD:b.critD+Math.max(0,3+st.dex*.35+b.crit-100)*.5,awk,cd:1-b.cdr/100,
   spd:150*(J.spd||1)*(1+b.spd/100+Math.min(.2,st.agi*.002)),range:J.range,wty:W.ty,wtier:W.tier,ref:w?w.r:0,atier:a?EQ[a.id].tier:0,acol:a?EQ[a.id].col:'',hat:eqd('h')?eqd('h').id:'',cape:eqd('c')?eqd('c').id:'',boot:eqd('b')?EQ[eqd('b').id].col:'',magic:J1()==='mage'};
  P.hp=clamp(P.hp,0,D.hpM);P.sp=clamp(P.sp,0,D.spM);
@@ -1664,7 +1664,7 @@ let uiPress=false;$('win').addEventListener('pointerdown',()=>uiPress=true);addE
 document.addEventListener('visibilitychange',()=>{if(document.hidden){save();if(AC)AC.suspend()}else if(AC)AC.resume()});addEventListener('pagehide',()=>{if(started&&!wiping)grabLoot();save()});
 
 /* ============ 啟動 ============ */
-function begin(){if(started)return;initAudio();started=true;const off=enforce();if(off)later(1,()=>log(`${off} 件裝備等級不足，已先放回背包。`,'#ffd0a0'));if(!eqd('w'))autoWear();last=performance.now();$('title').classList.add('hide');$('hud').classList.remove('hide');calc();SND.lvl();save();log(hasSave?'歡迎回來，冒險者！':'歡迎來到米德加茲！先去東邊的果凍草原練功吧。','#ffe27a');if(!hasSave){log('你有 10 點素質點，點「素質」分配。');banner('新手村','往東邊的果凍草原出發吧')}else {if(canAdv()){banner('👑 可以進階二轉了！','點左上角的金色按鈕');log('你已符合二轉條件，點「👑 進階二轉」！','#ffe27a')}log('更新：華麗轉生、專屬神兵、太古神裝、★5 卡片圖鑑、十二宮連戰與技能書登場！','#bfe8ff')};if(boss())log(`【MVP】${boss().name}正在這張地圖出沒！`,'#ffb0c8')}
+function begin(){if(started)return;initAudio();started=true;const off=enforce();if(off)later(1,()=>log(`${off} 件裝備等級不足，已先放回背包。`,'#ffd0a0'));if(!eqd('w'))autoWear();last=performance.now();$('title').classList.add('hide');$('hud').classList.remove('hide');calc();SND.lvl();save();log(hasSave?'歡迎回來，冒險者！':'歡迎來到米德加茲！先去東邊的果凍草原練功吧。','#ffe27a');if(!hasSave){log('你有 10 點素質點，點「素質」分配。');banner('新手村','往東邊的果凍草原出發吧')}else {if(canAdv()){banner('👑 可以進階二轉了！','點左上角的金色按鈕');log('你已符合二轉條件，點「👑 進階二轉」！','#ffe27a')}log('更新：「悟道」「天運」天賦已移除，用掉的點數全數退還，請重新分配！','#bfe8ff')};if(boss())log(`【MVP】${boss().name}正在這張地圖出沒！`,'#ffb0c8')}
 $('start').addEventListener('click',()=>{begin();ecpayReturn()});if(hasSave){$('start').textContent='繼續冒險';$('tip').textContent=`${jobN()}　Base ${S.base} / Job ${S.jlv}　${fmt(S.zeny)} Zeny`}else $('tip').textContent='打怪、配點、轉職、插卡、衝裝，進度自動儲存';
 $('tImg').src=icon('hero:'+S.job+(is3()?'3':''));
 calc();buildHot();let last=performance.now(),miniT=0;
